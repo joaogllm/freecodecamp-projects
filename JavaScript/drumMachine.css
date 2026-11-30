@@ -1,0 +1,578 @@
+/* =========================================================
+   Drum Machine: hardware-style skin
+   ========================================================= */
+
+:root {
+  --metal-light: #4a4d52;
+  --metal-mid: #303236;
+  --metal-dark: #1b1c1f;
+  --ink: #d9d6cc;
+  --accent: #ff6a1a;
+  --lcd-bg: #9bb56a;
+  --lcd-ink: #17240d;
+  --font-panel: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  --font-lcd: "Courier New", Courier, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Studio desk ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: var(--font-panel);
+  color: var(--ink);
+  background: radial-gradient(
+      ellipse at 50% 35%,
+      #3b3631 0%,
+      #171513 60%,
+      #0a0909 100%
+    )
+    fixed;
+}
+
+/* ---------- Chassis ---------- */
+#drum-machine {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 240px;
+  grid-template-rows: auto auto;
+  gap: 18px 28px;
+  padding: 22px 54px 34px;
+  border-radius: 14px;
+  background:
+    /* corner screws */
+    radial-gradient(
+      circle at 40px 18px,
+      #0d0d0e 0 1px,
+      #9a9da3 2px,
+      #55585e 5px,
+      #111 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at calc(100% - 40px) 18px,
+      #0d0d0e 0 1px,
+      #9a9da3 2px,
+      #55585e 5px,
+      #111 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at 40px calc(100% - 18px),
+      #0d0d0e 0 1px,
+      #9a9da3 2px,
+      #55585e 5px,
+      #111 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at calc(100% - 40px) calc(100% - 18px),
+      #0d0d0e 0 1px,
+      #9a9da3 2px,
+      #55585e 5px,
+      #111 6px,
+      transparent 7px
+    ),
+    /* wooden side cheeks */
+    linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.45),
+        transparent 8px,
+        rgba(255, 255, 255, 0.12) 14px,
+        transparent 22px,
+        rgba(0, 0, 0, 0.55) 26px,
+        transparent 26px
+      ),
+    linear-gradient(
+      270deg,
+      rgba(0, 0, 0, 0.45),
+      transparent 8px,
+      rgba(255, 255, 255, 0.12) 14px,
+      transparent 22px,
+      rgba(0, 0, 0, 0.55) 26px,
+      transparent 26px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 26px,
+      var(--metal-mid) 26px calc(100% - 26px),
+      transparent calc(100% - 26px)
+    ),
+    /* wood grain */
+    repeating-linear-gradient(
+        93deg,
+        #5a3118 0 3px,
+        #70401f 3px 7px,
+        #4a2712 7px 9px,
+        #66391b 9px 15px
+      );
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.6),
+    0 6px 0 #0e0b09,
+    0 30px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Brushed-metal faceplate texture */
+#drum-machine::before {
+  content: "";
+  position: absolute;
+  inset: 0 26px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.1),
+      transparent 40%,
+      rgba(0, 0, 0, 0.25)
+    );
+}
+
+/* Printed model name */
+#drum-machine::after {
+  content: "RHYTHM COMPOSER  \2022  DM-9";
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  white-space: pre-wrap;
+  text-align: center;
+  text-shadow: 0 -1px 0 #000;
+}
+
+/* ---------- Pad bank ---------- */
+#pad-bank {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  grid-auto-rows: 96px;
+  gap: 14px;
+  align-self: center;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(#141517, #1e1f22);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.drum-pad {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 9px 12px;
+  border: 1px solid #0a0a0a;
+  border-radius: 9px;
+  font: 700 1.35rem var(--font-panel);
+  color: #e8e5dc;
+  text-shadow: 0 -1px 1px #000;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1.5px) 0
+      0 / 5px 5px,
+    radial-gradient(ellipse at 50% 25%, #686a6f, #45474c 55%, #313236);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.45),
+    0 6px 0 #101012,
+    0 9px 10px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 60ms ease-out,
+    box-shadow 60ms ease-out,
+    filter 120ms;
+}
+
+/* Pad LED */
+.drum-pad::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a1608;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.drum-pad:hover {
+  filter: brightness(1.12);
+}
+
+/* Pressed: mouse/touch, or add .active / .playing from JavaScript */
+.drum-pad:active,
+.drum-pad.active,
+.drum-pad.playing {
+  transform: translateY(5px);
+  color: #fff;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #ffb066,
+    #e8590c 60%,
+    #8f2f00
+  );
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.35),
+    0 1px 0 #101012,
+    0 0 22px rgba(255, 106, 26, 0.75);
+}
+
+.drum-pad:active::after,
+.drum-pad.active::after,
+.drum-pad.playing::after {
+  background: #fff3c4;
+  box-shadow: 0 0 8px 3px #ffb347;
+}
+
+.drum-pad:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Control panel ---------- */
+.controls-container {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.control,
+.volume-slider {
+  padding: 12px 14px;
+  border: 1px solid #111;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+#power-status,
+#current-bank {
+  color: var(--accent);
+}
+
+#current-bank {
+  display: block;
+  margin-top: 3px;
+}
+
+/* ---------- Toggle switches ---------- */
+.select > span:last-child {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 28px;
+}
+
+.select input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* font-size: 0 hides the literal "::before" text inside the span */
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  font-size: 0;
+  background: #0c0c0d;
+  box-shadow:
+    inset 0 3px 6px #000,
+    0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Switch cap */
+.slider::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 22px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 3px,
+        rgba(0, 0, 0, 0.35) 3px 4px
+      )
+      center / 15px 12px no-repeat,
+    linear-gradient(#e4e5e7, #8d9096 60%, #6c6f75);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 4px rgba(0, 0, 0, 0.7);
+  transition: transform 160ms cubic-bezier(0.4, 1.4, 0.6, 1);
+}
+
+.select input:checked + .slider {
+  background: linear-gradient(#7a2c05, #c4500f);
+}
+
+.select input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+.select input:focus-visible + .slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- LCD display ---------- */
+#display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+  margin: 0;
+  padding: 10px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  border: 7px solid #0d0e0f;
+  border-radius: 8px;
+  font: 700 1.15rem var(--font-lcd);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--lcd-ink);
+  text-shadow: 1px 1px 0 rgba(23, 36, 13, 0.2);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.28), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.05) 0 1px,
+      transparent 1px 3px
+    ),
+    var(--lcd-bg);
+  box-shadow:
+    inset 0 0 18px rgba(30, 50, 10, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    background-color 250ms,
+    color 250ms;
+}
+
+/* Blinking cursor while the screen is empty */
+#display:empty::before {
+  content: "_";
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Volume fader ---------- */
+.volume-slider label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+#volume-control {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+#volume-control::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #070708;
+  box-shadow:
+    inset 0 2px 4px #000,
+    0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+#volume-control::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #070708;
+  box-shadow:
+    inset 0 2px 4px #000,
+    0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+#volume-control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 32px;
+  margin-top: -12px;
+  border: 1px solid #111;
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 8px,
+      var(--accent) 8px 11px,
+      transparent 11px
+    ),
+    linear-gradient(#d5d7da, #777a80 50%, #a4a7ac);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
+}
+
+#volume-control::-moz-range-thumb {
+  width: 20px;
+  height: 32px;
+  border: 1px solid #111;
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 8px,
+      var(--accent) 8px 11px,
+      transparent 11px
+    ),
+    linear-gradient(#d5d7da, #777a80 50%, #a4a7ac);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
+}
+
+#volume-control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Scale printed under the fader */
+.volume-slider::after {
+  content: "";
+  display: block;
+  height: 7px;
+  margin: 0 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px calc((100% - 1px) / 10)
+  );
+  opacity: 0.55;
+}
+
+/* ---------- Power off (visual state only) ---------- */
+#drum-machine:has(#power-toggle:not(:checked)) #display {
+  background-color: #3d4535;
+  color: transparent;
+  text-shadow: none;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+}
+
+#drum-machine:has(#power-toggle:not(:checked)) #display::before {
+  animation: none;
+  opacity: 0;
+}
+
+#drum-machine:has(#power-toggle:not(:checked)) .drum-pad {
+  color: #8b8a86;
+}
+
+#drum-machine:has(#power-toggle:not(:checked))
+  .drum-pad:is(:active, .active, .playing) {
+  background: #34353a;
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.5),
+    0 1px 0 #101012;
+}
+
+#drum-machine:has(#power-toggle:not(:checked)) .drum-pad::after {
+  background: #1d1d1f;
+  box-shadow: inset 0 1px 2px #000;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  #drum-machine {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    width: min(100%, 420px);
+    padding: 34px 38px;
+  }
+
+  #drum-machine::after {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+  }
+
+  #pad-bank {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .drum-pad {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 1.1rem;
+  }
+
+  .controls-container {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drum-pad,
+  .slider::before,
+  #display {
+    transition: none;
+  }
+
+  #display:empty::before {
+    animation: none;
+  }
+}

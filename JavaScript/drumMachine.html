@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./drumMachine.css" />
+    <title>Drum Machine</title>
+  </head>
+  <body>
+    <div id="drum-machine" class="inner-container">
+      <div id="pad-bank">
+        <button id="Heater-1" class="drum-pad">
+          Q
+          <audio
+            id="Q"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Heater-1.mp3"
+          ></audio>
+        </button>
+        <button id="Heater-2" class="drum-pad">
+          W
+          <audio
+            id="W"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Heater-2.mp3"
+          ></audio>
+        </button>
+        <button id="Heater-3" class="drum-pad">
+          E
+          <audio
+            id="E"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Heater-3.mp3"
+          ></audio>
+        </button>
+        <button id="Heater-4" class="drum-pad">
+          A
+          <audio
+            id="A"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Heater-4_1.mp3"
+          ></audio>
+        </button>
+        <button id="Clap" class="drum-pad">
+          S
+          <audio
+            id="S"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Heater-6.mp3"
+          ></audio>
+        </button>
+        <button id="Open-HH" class="drum-pad">
+          D
+          <audio
+            id="D"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Dsc_Oh.mp3"
+          ></audio>
+        </button>
+        <button id="Kick-n'-Hat" class="drum-pad">
+          Z
+          <audio
+            id="Z"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Kick_n_Hat.mp3"
+          ></audio>
+        </button>
+        <button id="Kick" class="drum-pad">
+          X
+          <audio
+            id="X"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/RP4_KICK_1.mp3"
+          ></audio>
+        </button>
+        <button id="Closed-HH" class="drum-pad">
+          C
+          <audio
+            id="C"
+            class="clip"
+            src="https://cdn.freecodecamp.org/curriculum/drum/Cev_H2.mp3"
+          ></audio>
+        </button>
+      </div>
+      <div class="controls-container">
+        <div class="control power-control">
+          <label class="select">
+            <span>Power: <span id="power-status">On</span></span>
+            <span class="toggle-container">
+              <input id="power-toggle" type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+        <!-- Display for Drump Pad Name and Volume -->
+        <p id="display"></p>
+        <div class="volume-slider">
+          <label for="volume-control">Volume</label>
+          <input
+            id="volume-control"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.3"
+          />
+        </div>
+        <div class="control bank-control">
+          <label class="select">
+            <span>
+              Bank:
+              <span id="current-bank">Heater Kit</span>
+            </span>
+            <span>
+              <input id="bank-toggle" type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <script src="./drumMachine.js"></script>
+  </body>
+</html>
