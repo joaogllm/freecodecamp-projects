@@ -1,0 +1,260 @@
+:root {
+  --bg: #0f1020;
+  --surface: #1a1c33;
+  --surface-2: #242744;
+  --border: #353961;
+  --text: #eef0ff;
+  --muted: #a5a9cc;
+  --accent: #8b7cff;
+  --accent-hover: #a094ff;
+  --danger: #ff6b81;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 32px 16px;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #2a2560, var(--bg) 60%) fixed;
+  color-scheme: dark;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+/* App card */
+.todo-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 480px);
+  height: 75vh;
+  min-height: 480px;
+  padding: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.large-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.05rem;
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.large-btn:hover {
+  background: var(--accent-hover);
+}
+
+button:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+/* Task form (covers the card) */
+.task-form {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.task-form-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-task-form-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--surface-2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.close-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.close-icon path {
+  fill: var(--danger);
+}
+
+.task-form-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.task-form-label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form-control {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Task list */
+#tasks-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#tasks-container:not(:has(.task))::before {
+  content: "No tasks yet. Add your first one!";
+  margin: auto;
+  color: var(--muted);
+}
+
+.task {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.task p {
+  width: 100%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.task strong {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.task .btn {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  background: transparent;
+}
+
+.task .btn:last-of-type {
+  color: var(--danger);
+}
+
+.task .btn:last-of-type:hover {
+  border-color: var(--danger);
+}
+
+/* Confirmation dialog */
+#confirm-close-dialog {
+  width: min(90vw, 360px);
+  margin: auto;
+  padding: 24px;
+  color: var(--text);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+#confirm-close-dialog::backdrop {
+  background: rgb(5 5 15 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+.discard-message-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.confirm-close-dialog-btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#discard-btn {
+  color: var(--bg);
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Keep last so it overrides display: flex */
+.hidden {
+  display: none;
+}
