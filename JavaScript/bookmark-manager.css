@@ -1,0 +1,234 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-alt: #0f141b;
+  --text: #e6edf3;
+  --muted: #9198a1;
+  --border: #30363d;
+  --primary: #2f6fdb;
+  --primary-hover: #2a62c2;
+  --accent: #79a9ff;
+  --danger: #ff7b72;
+  --danger-solid: #b62324;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+/* Cards */
+section {
+  width: min(100%, 26rem);
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1,
+h2 {
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Fields */
+#dropdown,
+form > div:not(:last-of-type) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+#dropdown label,
+form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+select {
+  cursor: pointer;
+}
+
+/* Button rows */
+#buttons,
+form > div:last-of-type,
+#category-list + div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  flex: 1 1 9rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+#add-bookmark-button,
+#add-bookmark-button-form {
+  color: #fff;
+  background: var(--primary);
+}
+
+#add-bookmark-button:hover,
+#add-bookmark-button-form:hover {
+  background: var(--primary-hover);
+}
+
+#view-category-button,
+#close-form-button,
+#close-list-button {
+  color: var(--text);
+  background: #21262d;
+  border-color: var(--border);
+}
+
+#view-category-button:hover,
+#close-form-button:hover,
+#close-list-button:hover {
+  background: #30363d;
+  border-color: var(--muted);
+}
+
+#delete-bookmark-button {
+  color: var(--danger);
+  background: transparent;
+  border-color: var(--danger-solid);
+}
+
+#delete-bookmark-button:hover {
+  color: #fff;
+  background: var(--danger-solid);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Bookmark list */
+#category-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: center;
+  gap: 0.75rem;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+/* Wrappers and messages take the full row */
+#category-list > p,
+#category-list > div {
+  grid-column: 1 / -1;
+}
+
+#category-list > p {
+  text-align: center;
+  color: var(--muted);
+}
+
+#category-list input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-right: 0.5rem;
+  accent-color: var(--primary);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+#category-list a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#category-list a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 400px) {
+  section {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
